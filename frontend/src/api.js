@@ -23,6 +23,12 @@ export async function fetchGallery() {
   return res.json()
 }
 
+export async function checkHealth() {
+  const res = await fetch(`${API_BASE}/`, { cache: 'no-store' })
+  if (!res.ok) throw new Error('offline')
+  return true
+}
+
 export function resolveImageUrl(filepath) {
   const filename = filepath.split('/').pop()
   return `${API_BASE}/static/${filename}`

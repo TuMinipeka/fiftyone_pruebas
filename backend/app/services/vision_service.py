@@ -34,22 +34,36 @@ def analyze_image(filepath: str) -> dict:
         "sample_id": str(sample.id),
         "filepath": filepath,
         "detections": [
-            {"label": d.label, "confidence": round(d.confidence, 3)}
+            {
+                "label": d.label,
+                "confidence": round(d.confidence, 3),
+                "bounding_box": d.bounding_box,
+            }
             for d in detections
         ],
-        "total_objects": len(detections)
+        "total_objects": len(detections),
+        "_sample": sample,
     }
 
 def get_all_samples() -> list:
     """Trae todas las imágenes guardadas en FiftyOne/MongoDB"""
-    return [
-        {
+    samples = []
+    for s in dataset:
+        try:
+            llm_analysis = s["llm_analysis"]
+        except Exception:
+            llm_analysis = None
+        samples.append({
             "id": str(s.id),
             "filepath": s.filepath,
             "detections": [
-                {"label": d.label, "confidence": round(d.confidence, 3)}
+                {
+                    "label": d.label,
+                    "confidence": round(d.confidence, 3),
+                    "bounding_box": d.bounding_box,
+                }
                 for d in (s.detections.detections if s.detections else [])
-            ]
-        }
-        for s in dataset
-    ]
+            ],
+            "llm_analysis": llm_analysis,
+        })
+    return samples

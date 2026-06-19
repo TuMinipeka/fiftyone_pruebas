@@ -1,42 +1,31 @@
 :root {
-  --text: #6b6375;
-  --text-h: #08060d;
-  --bg: #f4f1ea;
-  --bg-2: #fbfaf7;
-  --border: rgba(20, 18, 14, 0.1);
-  --card-bg: rgba(255, 255, 255, 0.72);
-  --accent: #2f9e44;
-  --accent-2: #2b8a3e;
-  --accent-bg: rgba(47, 158, 68, 0.12);
-  --danger: #e03131;
-  --danger-bg: rgba(224, 49, 49, 0.1);
-  --shadow: 0 20px 60px -20px rgba(20, 18, 14, 0.25);
-  --radius: 18px;
+  --bg: #0d0d0f;
+  --bg-raised: #14161b;
+  --surface: #16181d;
+  --surface-2: #1c1f26;
+  --border: #2a2d35;
+  --accent: #ff6d00;
+  --accent-dim: rgba(255, 109, 0, 0.14);
+  --secondary: #a78bfa;
+  --secondary-dim: rgba(167, 139, 250, 0.14);
+  --text: #f0f0f0;
+  --text-dim: #6b7280;
+  --green: #22c55e;
+  --yellow: #eab308;
+  --red: #ef4444;
+  --green-dim: rgba(34, 197, 94, 0.14);
+  --yellow-dim: rgba(234, 179, 8, 0.14);
+  --red-dim: rgba(239, 68, 68, 0.14);
 
   --sans: 'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
-  font: 16px/145% var(--sans);
-  color-scheme: light dark;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  font: 15px/1.5 var(--sans);
+  color-scheme: dark;
   color: var(--text);
   background: var(--bg);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --text: #a3a8b5;
-    --text-h: #f5f6f8;
-    --bg: #0c0e12;
-    --bg-2: #11141a;
-    --border: rgba(255, 255, 255, 0.09);
-    --card-bg: rgba(24, 27, 34, 0.65);
-    --accent: #51cf66;
-    --accent-2: #40c057;
-    --accent-bg: rgba(81, 207, 102, 0.14);
-    --danger: #ff6b6b;
-    --danger-bg: rgba(255, 107, 107, 0.12);
-    --shadow: 0 20px 60px -20px rgba(0, 0, 0, 0.6);
-  }
 }
 
 * {
@@ -45,20 +34,19 @@
 
 body {
   margin: 0;
+  background: var(--bg);
   min-height: 100vh;
-  background:
-    radial-gradient(circle at 12% 8%, var(--accent-bg), transparent 45%),
-    radial-gradient(circle at 88% 18%, rgba(82, 113, 255, 0.12), transparent 45%),
-    radial-gradient(circle at 50% 100%, rgba(255, 184, 76, 0.1), transparent 50%),
-    var(--bg);
-  background-attachment: fixed;
 }
 
 h1, h2, h3 {
-  color: var(--text-h);
+  color: var(--text);
   font-weight: 650;
-  margin: 0 0 8px;
+  margin: 0 0 6px;
   letter-spacing: -0.01em;
+}
+
+.font-mono {
+  font-family: var(--mono);
 }
 
 ::selection {
@@ -67,13 +55,17 @@ h1, h2, h3 {
 }
 
 ::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
 }
 
 ::-webkit-scrollbar-thumb {
   background: var(--border);
   border-radius: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
 a {

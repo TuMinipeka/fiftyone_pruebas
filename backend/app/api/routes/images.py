@@ -24,10 +24,17 @@ async def upload_and_analyze(file: UploadFile = File(...)):
     
     # Analizar con FiftyOne + YOLO
     vision_result = analyze_image(filepath)
-    
+    sample = vision_result.pop("_sample", None)
+
     # Analizar con Groq LLM
     llm_analysis = analyze_with_llm(vision_result["detections"], file.filename)
-    
+
+    # Persistir el análisis en la muestra para poder mostrarlo luego en la galería
+    if sample is not None:
+        sample["llm_analysis"] = llm_analysis
+        if hasattr(sample, "save"):
+            sample.save()
+
     return {
         "success": True,
         "vision": vision_result,
